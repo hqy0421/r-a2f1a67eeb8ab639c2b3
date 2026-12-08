@@ -35,15 +35,59 @@ function perModule(samples) {
   return seen;
 }
 
-export function inspectDispatch(batch, graph, timings, receipts, now = performance.now()) {
+// While a batch is still running its final ledger does not exist yet. Derive a
+// provisional one from live loader state so in-flight foreground joins are not
+// mislabelled in the real-time view.
+function interimLedger(batch, graph, loader) {
+  if (batch.ledger) return batch.ledger;
+  if (!loader) return null;
+  const closure = graph.union(batch.jobs.map(job => job.entry));
+  const issued = new Set(batch.issuedEntries ?? []);
+  const issuedModules = new Set(graph.union([...issued]));
+  const modules = closure.map(id => {
+    let source = 'batch-issued';
+    if (loader.resident.has(id) || (batch.residentAtSubmit ?? []).includes(id)) {
+      source = 'resident';
+    } else if (!issuedModules.has(id) && loader.active.has(id)) {
+      source = 'foreground-joined';
+    }
+    return { id, source, planned: true, bytes: graph.asset(id).bytes };
+  });
+  const sum = source => modules.filter(row => row.source === source)
+    .reduce((total, row) => total + row.bytes, 0);
+  return {
+    modules,
+    budget: batch.plan.budget,
+    coldBytes: sum('batch-issued'),
+    reusedBytes: sum('foreground-joined'),
+    reusedModules: modules.filter(row => row.source === 'foreground-joined').map(row => row.id),
+  };
+}
+
+export function inspectDispatch(batch, graph, timings, receipts, now = performance.now(), loader = null) {
   const window = { start: batch.start, finish: batch.finish ?? now };
   const listed = new Set(batch.plan.distinct);
   const allClosures = graph.union(batch.jobs.map(job => job.entry));
-  const active = new Set(allClosures);
+  const activeLedger = interimLedger(batch, graph, loader);
+  // The ledger records who actually caused each cold request. A module the
+  // foreground requested before the batch joined it is reused, not transferred
+  // on the batch's behalf, and so cannot be booked against its cold budget.
+  const ledger = new Map((activeLedger?.modules ?? []).map(row => [row.id, row.source]));
+  const batchIssued = new Set(
+    (activeLedger?.modules ?? []).filter(row => row.source === 'batch-issued').map(row => row.id),
+  );
   const samples = timings.filter(row => within(row, window));
-  const measured = perModule(samples.filter(row => active.has(row.id)));
-  const outside = perModule(samples.filter(row => !active.has(row.id)));
-  const server = serverSummary(receipts, active);
+  const measured = perModule(samples.filter(row => batchIssued.has(row.id)));
+  const joined = perModule(samples.filter(row =>
+    ledger.get(row.id) === 'foreground-joined',
+  ));
+  const resident = new Set(
+    (activeLedger?.modules ?? []).filter(row => row.source === 'resident').map(row => row.id),
+  );
+  const outside = perModule(samples.filter(row =>
+    !ledger.has(row.id),
+  ));
+  const server = serverSummary(receipts, new Set(allClosures));
   const jobRows = batch.jobs.map(job => {
     const closure = graph.closure(job.entry);
     const observed = closure.filter(id => measured.has(id));
@@ -58,14 +102,20 @@ export function inspectDispatch(batch, graph, timings, receipts, now = performan
   const rows = allClosures.map(id => ({
     id,
     planned: listed.has(id),
-    observed: measured.get(id) ?? null,
+    source: ledger.get(id) ?? 'outside',
+    observed: measured.get(id) ?? joined.get(id) ?? null,
+    reused: joined.has(id),
+    resident: resident.has(id),
     sessionResponses: server.get(id)?.responses ?? 0,
   }));
   const transferred = [...measured.values()].reduce((sum, row) => sum + row.transfer, 0);
+  const reusedTransfer = [...joined.values()].reduce((sum, row) => sum + row.transfer, 0);
   return {
     complete: batch.finish !== null,
     elapsed: Math.max(0, window.finish - window.start),
     transferred,
+    reusedTransfer,
+    ledger: activeLedger,
     rows,
     jobRows,
     outside: [...outside.keys()],

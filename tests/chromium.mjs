@@ -135,6 +135,14 @@ try {
     ['survey', 'traverse-math']);
   await page.click('[data-tab="staging"]');
   await page.text('article h1', 'Stage child sheets');
+  // Raise the cold byte budget so all three survey children are staged and the
+  // overlap assertions below keep observing three parallel child imports.
+  await page.evaluate(`(() => {
+    const input = document.querySelector('input[name="coldBytes"]');
+    input.value = '1048576';
+    input.form.requestSubmit();
+  })()`);
+  await page.text('article', 'Cold budget left');
   await page.click('[data-action="stage"]');
   await page.text('article h2', 'Completed batch 1');
   const staged = chunkRows().filter(row => ['transects', 'levels', 'bearings'].includes(row.resource));

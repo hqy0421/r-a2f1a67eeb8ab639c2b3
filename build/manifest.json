@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "title": "North Reach · Field archive",
+  "routes": [
+    {
+      "path": "/",
+      "entry": "cover",
+      "title": "Field archive",
+      "description": "Read the expedition catalogue.",
+      "order": 0
+    },
+    {
+      "path": "/survey",
+      "entry": "survey",
+      "title": "Survey register",
+      "description": "Browse measurements by traverse.",
+      "order": 1
+    },
+    {
+      "path": "/sources",
+      "entry": "sources",
+      "title": "Sources register",
+      "description": "Follow written evidence and its witnesses.",
+      "order": 2
+    },
+    {
+      "path": "/survey/transects",
+      "entry": "transects",
+      "title": "Transect sheets",
+      "description": "Station distances and traverse breakdown.",
+      "order": 3
+    },
+    {
+      "path": "/survey/levels",
+      "entry": "levels",
+      "title": "Level reductions",
+      "description": "Elevation profiles and differences.",
+      "order": 4
+    },
+    {
+      "path": "/survey/bearings",
+      "entry": "bearings",
+      "title": "Bearing book",
+      "description": "Direction and quadrant by observation leg.",
+      "order": 5
+    },
+    {
+      "path": "/sources/citations",
+      "entry": "citations",
+      "title": "Field citations",
+      "description": "Trace station references to field slips.",
+      "order": 6
+    },
+    {
+      "path": "/sources/folios",
+      "entry": "folios",
+      "title": "Folio concordance",
+      "description": "Locate transcribed leaves and omissions.",
+      "order": 7
+    },
+    {
+      "path": "/sources/witnesses",
+      "entry": "witnesses",
+      "title": "Witness index",
+      "description": "Compare independent field accounts.",
+      "order": 8
+    },
+    {
+      "path": "/survey/transects/peg-book",
+      "entry": "peg-book",
+      "title": "Peg plan",
+      "description": "Look up each peg and the earliest surviving reference.",
+      "order": 9
+    },
+    {
+      "path": "/survey/transects/traverse-review",
+      "entry": "traverse-review",
+      "title": "Traverse evidence review",
+      "description": "Check manuscript support at the two endpoints of a leg.",
+      "order": 10
+    },
+    {
+      "path": "/sources/folios/leaf-stations",
+      "entry": "leaf-stations",
+      "title": "Station folio locator",
+      "description": "Find the physical volume and leaf side for a station.",
+      "order": 11
+    }
+  ],
+  "assets": [
+    {
+      "id": "cover",
+      "file": "cover.9d6d1920e416.mjs",
+      "bytes": 1331,
+      "imports": []
+    },
+    {
+      "id": "traverse-math",
+      "file": "traverse-math.4149b8391198.mjs",
+      "bytes": 2080,
+      "imports": []
+    },
+    {
+      "id": "survey",
+      "file": "survey.a89f600eb7c9.mjs",
+      "bytes": 1309,
+      "imports": [
+        "traverse-math"
+      ]
+    },
+    {
+      "id": "source-index",
+      "file": "source-index.90789122b238.mjs",
+      "bytes": 1729,
+      "imports": []
+    },
+    {
+      "id": "sources",
+      "file": "sources.d6185b9d21be.mjs",
+      "bytes": 1151,
+      "imports": [
+        "source-index"
+      ]
+    },
+    {
+      "id": "transects",
+      "file": "transects.9ec6fc76eeb5.mjs",
+      "bytes": 1500,
+      "imports": [
+        "traverse-math"
+      ]
+    },
+    {
+      "id": "levels",
+      "file": "levels.bb37a4670617.mjs",
+      "bytes": 1595,
+      "imports": [
+        "traverse-math"
+      ]
+    },
+    {
+      "id": "bearings",
+      "file": "bearings.67970cd92b3f.mjs",
+      "bytes": 1656,
+      "imports": [
+        "traverse-math"
+      ]
+    },
+    {
+      "id": "citations",
+      "file": "citations.d00cc358a1e8.mjs",
+      "bytes": 1392,
+      "imports": [
+        "source-index"
+      ]
+    },
+    {
+      "id": "folios",
+      "file": "folios.4f813f88b215.mjs",
+      "bytes": 1567,
+      "imports": [
+        "source-index"
+      ]
+    },
+    {
+      "id": "witnesses",
+      "file": "witnesses.0f2c53507b60.mjs",
+      "bytes": 1570,
+      "imports": [
+        "source-index"
+      ]
+    },
+    {
+      "id": "station-evidence",
+      "file": "station-evidence.e26c56151fa9.mjs",
+      "bytes": 1219,
+      "imports": []
+    },
+    {
+      "id": "peg-book",
+      "file": "peg-book.a9d9c05022f6.mjs",
+      "bytes": 1293,
+      "imports": [
+        "station-evidence",
+        "traverse-math"
+      ]
+    },
+    {
+      "id": "traverse-review",
+      "file": "traverse-review.87cabc0c74a0.mjs",
+      "bytes": 1631,
+      "imports": [
+        "traverse-math",
+        "station-evidence"
+      ]
+    },
+    {
+      "id": "leaf-stations",
+      "file": "leaf-stations.2344dd466d82.mjs",
+      "bytes": 1668,
+      "imports": [
+        "station-evidence",
+        "source-index"
+      ]
+    }
+  ],
+  "build": "afd50d5e5f3603ce"
+}
