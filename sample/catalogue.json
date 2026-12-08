@@ -1,0 +1,89 @@
+{
+  "title": "North Reach · Field archive",
+  "routes": [
+    {
+      "path": "/",
+      "entry": "cover",
+      "title": "Field archive",
+      "description": "Read the expedition catalogue.",
+      "order": 0
+    },
+    {
+      "path": "/survey",
+      "entry": "survey",
+      "title": "Survey register",
+      "description": "Browse measurements by traverse.",
+      "order": 1
+    },
+    {
+      "path": "/sources",
+      "entry": "sources",
+      "title": "Sources register",
+      "description": "Follow written evidence and its witnesses.",
+      "order": 2
+    },
+    {
+      "path": "/survey/transects",
+      "entry": "transects",
+      "title": "Transect sheets",
+      "description": "Station distances and traverse breakdown.",
+      "order": 3
+    },
+    {
+      "path": "/survey/levels",
+      "entry": "levels",
+      "title": "Level reductions",
+      "description": "Elevation profiles and differences.",
+      "order": 4
+    },
+    {
+      "path": "/survey/bearings",
+      "entry": "bearings",
+      "title": "Bearing book",
+      "description": "Direction and quadrant by observation leg.",
+      "order": 5
+    },
+    {
+      "path": "/sources/citations",
+      "entry": "citations",
+      "title": "Field citations",
+      "description": "Trace station references to field slips.",
+      "order": 6
+    },
+    {
+      "path": "/sources/folios",
+      "entry": "folios",
+      "title": "Folio concordance",
+      "description": "Locate transcribed leaves and omissions.",
+      "order": 7
+    },
+    {
+      "path": "/sources/witnesses",
+      "entry": "witnesses",
+      "title": "Witness index",
+      "description": "Compare independent field accounts.",
+      "order": 8
+    },
+    {
+      "path": "/survey/transects/peg-book",
+      "entry": "peg-book",
+      "title": "Peg plan",
+      "description": "Look up each peg and the earliest surviving reference.",
+      "order": 9
+    },
+    {
+      "path": "/survey/transects/traverse-review",
+      "entry": "traverse-review",
+      "title": "Traverse evidence review",
+      "description": "Check manuscript support at the two endpoints of a leg.",
+      "order": 10
+    },
+    {
+      "path": "/sources/folios/leaf-stations",
+      "entry": "leaf-stations",
+      "title": "Station folio locator",
+      "description": "Find the physical volume and leaf side for a station.",
+      "order": 11
+    }
+  ]
+}

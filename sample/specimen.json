@@ -1,0 +1,411 @@
+{
+  "name": "North Reach",
+  "season": "June 1932",
+  "datum": "Local harbour benchmark",
+  "stations": [
+    {
+      "id": "T1-1",
+      "line": "Quay",
+      "name": "NW peg 1",
+      "east": 410,
+      "north": 630,
+      "height": 14,
+      "order": 1
+    },
+    {
+      "id": "T1-2",
+      "line": "Quay",
+      "name": "NE peg 2",
+      "east": 431,
+      "north": 643,
+      "height": 15.27,
+      "order": 2
+    },
+    {
+      "id": "T1-3",
+      "line": "Quay",
+      "name": "SW peg 3",
+      "east": 452,
+      "north": 644,
+      "height": 16.25,
+      "order": 3
+    },
+    {
+      "id": "T1-4",
+      "line": "Quay",
+      "name": "SE peg 4",
+      "east": 461,
+      "north": 632,
+      "height": 16.71,
+      "order": 4
+    },
+    {
+      "id": "T1-5",
+      "line": "Quay",
+      "name": "NW peg 5",
+      "east": 482,
+      "north": 619,
+      "height": 16.56,
+      "order": 5
+    },
+    {
+      "id": "T1-6",
+      "line": "Quay",
+      "name": "NE peg 6",
+      "east": 503,
+      "north": 616,
+      "height": 15.85,
+      "order": 6
+    },
+    {
+      "id": "T2-1",
+      "line": "Weir",
+      "name": "SW peg 7",
+      "east": 423,
+      "north": 672,
+      "height": 14.78,
+      "order": 1
+    },
+    {
+      "id": "T2-2",
+      "line": "Weir",
+      "name": "SE peg 8",
+      "east": 444,
+      "north": 686,
+      "height": 13.62,
+      "order": 2
+    },
+    {
+      "id": "T2-3",
+      "line": "Weir",
+      "name": "NW peg 9",
+      "east": 465,
+      "north": 691,
+      "height": 12.68,
+      "order": 3
+    },
+    {
+      "id": "T2-4",
+      "line": "Weir",
+      "name": "NE peg 10",
+      "east": 474,
+      "north": 682,
+      "height": 12.2,
+      "order": 4
+    },
+    {
+      "id": "T2-5",
+      "line": "Weir",
+      "name": "SW peg 11",
+      "east": 495,
+      "north": 668,
+      "height": 12.32,
+      "order": 5
+    },
+    {
+      "id": "T2-6",
+      "line": "Weir",
+      "name": "SE peg 12",
+      "east": 516,
+      "north": 661,
+      "height": 13.02,
+      "order": 6
+    },
+    {
+      "id": "T3-1",
+      "line": "Moor",
+      "name": "NW peg 13",
+      "east": 436,
+      "north": 714,
+      "height": 14.16,
+      "order": 1
+    },
+    {
+      "id": "T3-2",
+      "line": "Moor",
+      "name": "NE peg 14",
+      "east": 457,
+      "north": 728,
+      "height": 15.47,
+      "order": 2
+    },
+    {
+      "id": "T3-3",
+      "line": "Moor",
+      "name": "SW peg 15",
+      "east": 478,
+      "north": 737,
+      "height": 16.64,
+      "order": 3
+    },
+    {
+      "id": "T3-4",
+      "line": "Moor",
+      "name": "SE peg 16",
+      "east": 487,
+      "north": 732,
+      "height": 17.42,
+      "order": 4
+    },
+    {
+      "id": "T3-5",
+      "line": "Moor",
+      "name": "NW peg 17",
+      "east": 508,
+      "north": 718,
+      "height": 17.62,
+      "order": 5
+    },
+    {
+      "id": "T3-6",
+      "line": "Moor",
+      "name": "NE peg 18",
+      "east": 529,
+      "north": 708,
+      "height": 17.21,
+      "order": 6
+    }
+  ],
+  "slips": [
+    {
+      "id": "S01",
+      "volume": "Blue fieldbook",
+      "leaf": 1,
+      "side": "r",
+      "witness": "M. Ren",
+      "station": "T1-1",
+      "date": "1932-06-01",
+      "note": "Benchmark at the old landing"
+    },
+    {
+      "id": "S02",
+      "volume": "Quay ledger",
+      "leaf": 1,
+      "side": "v",
+      "witness": "L. Hai",
+      "station": "T1-2",
+      "date": "1932-06-01",
+      "note": "Line crosses the gravel shelf"
+    },
+    {
+      "id": "S03",
+      "volume": "Red fieldbook",
+      "leaf": 1,
+      "side": "r",
+      "witness": "A. Sun",
+      "station": "T1-3",
+      "date": "1932-06-02",
+      "note": "Reading taken after rainfall"
+    },
+    {
+      "id": "S04",
+      "volume": "Blue fieldbook",
+      "leaf": 2,
+      "side": "v",
+      "witness": "T. Luo",
+      "station": "T1-4",
+      "date": "1932-06-02",
+      "note": "Survey mark visible from the channel"
+    },
+    {
+      "id": "S05",
+      "volume": "Quay ledger",
+      "leaf": 2,
+      "side": "r",
+      "witness": "M. Ren",
+      "station": "T1-5",
+      "date": "1932-06-03",
+      "note": "Margin cites the leveling book"
+    },
+    {
+      "id": "S06",
+      "volume": "Red fieldbook",
+      "leaf": 2,
+      "side": "v",
+      "witness": "L. Hai",
+      "station": "T1-6",
+      "date": "1932-06-03",
+      "note": "Bearing taken from the north peg"
+    },
+    {
+      "id": "S07",
+      "volume": "Blue fieldbook",
+      "leaf": 3,
+      "side": "r",
+      "witness": "A. Sun",
+      "station": "T2-1",
+      "date": "1932-06-04",
+      "note": "Benchmark at the old landing"
+    },
+    {
+      "id": "S08",
+      "volume": "Quay ledger",
+      "leaf": 3,
+      "side": "v",
+      "witness": "T. Luo",
+      "station": "T2-2",
+      "date": "1932-06-04",
+      "note": "Line crosses the gravel shelf"
+    },
+    {
+      "id": "S09",
+      "volume": "Red fieldbook",
+      "leaf": 3,
+      "side": "r",
+      "witness": "M. Ren",
+      "station": "T2-3",
+      "date": "1932-06-05",
+      "note": "Reading taken after rainfall"
+    },
+    {
+      "id": "S10",
+      "volume": "Blue fieldbook",
+      "leaf": 5,
+      "side": "v",
+      "witness": "L. Hai",
+      "station": "T2-4",
+      "date": "1932-06-05",
+      "note": "Survey mark visible from the channel"
+    },
+    {
+      "id": "S11",
+      "volume": "Quay ledger",
+      "leaf": 5,
+      "side": "r",
+      "witness": "A. Sun",
+      "station": "T2-5",
+      "date": "1932-06-06",
+      "note": "Margin cites the leveling book"
+    },
+    {
+      "id": "S12",
+      "volume": "Red fieldbook",
+      "leaf": 5,
+      "side": "v",
+      "witness": "T. Luo",
+      "station": "T2-6",
+      "date": "1932-06-06",
+      "note": "Bearing taken from the north peg"
+    },
+    {
+      "id": "S13",
+      "volume": "Blue fieldbook",
+      "leaf": 6,
+      "side": "r",
+      "witness": "M. Ren",
+      "station": "T3-1",
+      "date": "1932-06-07",
+      "note": "Benchmark at the old landing"
+    },
+    {
+      "id": "S14",
+      "volume": "Quay ledger",
+      "leaf": 6,
+      "side": "v",
+      "witness": "L. Hai",
+      "station": "T3-2",
+      "date": "1932-06-07",
+      "note": "Line crosses the gravel shelf"
+    },
+    {
+      "id": "S15",
+      "volume": "Red fieldbook",
+      "leaf": 6,
+      "side": "r",
+      "witness": "A. Sun",
+      "station": "T3-3",
+      "date": "1932-06-08",
+      "note": "Reading taken after rainfall"
+    },
+    {
+      "id": "S16",
+      "volume": "Blue fieldbook",
+      "leaf": 7,
+      "side": "v",
+      "witness": "T. Luo",
+      "station": "T3-4",
+      "date": "1932-06-08",
+      "note": "Survey mark visible from the channel"
+    },
+    {
+      "id": "S17",
+      "volume": "Quay ledger",
+      "leaf": 7,
+      "side": "r",
+      "witness": "M. Ren",
+      "station": "T3-5",
+      "date": "1932-06-09",
+      "note": "Margin cites the leveling book"
+    },
+    {
+      "id": "S18",
+      "volume": "Red fieldbook",
+      "leaf": 7,
+      "side": "v",
+      "witness": "L. Hai",
+      "station": "T3-6",
+      "date": "1932-06-09",
+      "note": "Bearing taken from the north peg"
+    },
+    {
+      "id": "S19",
+      "volume": "Blue fieldbook",
+      "leaf": 7,
+      "side": "r",
+      "witness": "A. Sun",
+      "station": "T1-1",
+      "date": "1932-06-10",
+      "note": "Benchmark at the old landing"
+    },
+    {
+      "id": "S20",
+      "volume": "Quay ledger",
+      "leaf": 7,
+      "side": "v",
+      "witness": "T. Luo",
+      "station": "T1-2",
+      "date": "1932-06-10",
+      "note": "Line crosses the gravel shelf"
+    },
+    {
+      "id": "S21",
+      "volume": "Red fieldbook",
+      "leaf": 7,
+      "side": "r",
+      "witness": "M. Ren",
+      "station": "T1-3",
+      "date": "1932-06-11",
+      "note": "Reading taken after rainfall"
+    },
+    {
+      "id": "S22",
+      "volume": "Blue fieldbook",
+      "leaf": 9,
+      "side": "v",
+      "witness": "L. Hai",
+      "station": "T1-4",
+      "date": "1932-06-11",
+      "note": "Survey mark visible from the channel"
+    },
+    {
+      "id": "S23",
+      "volume": "Quay ledger",
+      "leaf": 9,
+      "side": "r",
+      "witness": "A. Sun",
+      "station": "T1-5",
+      "date": "1932-06-12",
+      "note": "Margin cites the leveling book"
+    },
+    {
+      "id": "S24",
+      "volume": "Red fieldbook",
+      "leaf": 9,
+      "side": "v",
+      "witness": "T. Luo",
+      "station": "T1-6",
+      "date": "1932-06-12",
+      "note": "Bearing taken from the north peg"
+    }
+  ]
+}
